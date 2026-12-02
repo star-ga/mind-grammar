@@ -10,6 +10,7 @@
 <p align="center">
   TextMate grammar that gives editors syntax highlighting for MIND source files (<code>.mind</code>).
 </p>
+<p align="center">Developed by STARGA, Inc. (<a href="https://star.ga">https://star.ga</a>)</p>
 
 <p align="center">
   <picture>
