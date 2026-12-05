@@ -32,3 +32,12 @@ Based on recent research. This entry waits for entries of the compiler roadmap. 
 Owned work: the corpus check of this repository runs on three groups of text. The first group is each new standard-library module, when the module ships. The second group is the two source marks of the two claims entries. The third group is the documentation blocks that pass the example gate of the compiler. A new snapshot of a module has a pin to the release tag that holds it. The pin stands beside the snapshot. The existing snapshots keep their pinned commit. A source mark gets a scope test of its own. The check fails on an invalid token. It fails on a file that ends inside an unclosed string, comment or attribute. It fails on a corpus path that holds no file. The output shows the number of files and lines that the check read.
 
 Acceptance: the check reports 0 failing files on each new module, on the two marks and on the corpus of passing blocks. A planted invalid token in a scratch copy of one file fails the check (positive control). The count of checked files never falls between two runs on the same pinned corpus. After a grammar change, each existing snapshot stays equal byte for byte. Otherwise a reviewer reads the diff of the snapshot and records it. The release gates of the editor package stay in force.
+
+
+## Machine-native program synthesis and verified evolution (2026-12-05)
+
+Status: proposed / NOT_RUN. Research intake; no implementation or release claim.
+
+Own generated grammar artifacts and syntax conformance for restricted profiles and structured program generation: versioned syntax, deterministic generation, grammar ambiguity/negative tests, source-span fidelity and compatibility with compiler-owned semantics. No duplicate semantic checker or independent language fork; preserve current grammar tooling.
+
+Worker: inspect HEAD, reconcile existing work, record ADOPT / MERGE / DEFER / REJECT with rationale and prerequisites; preserve active priorities and existing approval gates. Eligible native work Pure MIND; independently verify before promotion. No training, spend, deployment or publication authorized.
