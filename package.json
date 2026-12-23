@@ -60,6 +60,11 @@
     "screenshots": "node scripts/render-screenshots.mjs",
     "package": "vsce package"
   },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.8"
+    }
+  },
   "devDependencies": {
     "@vscode/vsce": "^4.0.0",
     "shiki": "^4.5.0",
