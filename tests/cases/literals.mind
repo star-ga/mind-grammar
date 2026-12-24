@@ -10,6 +10,11 @@
 //                                            ^^ constant.character.escape.mind
 //                                               ^^ constant.character.escape.mind
 //                                                 ^ punctuation.definition.string.end.mind
+    let code_point = "\u{1F600} \u{41}";
+//                    ^^^^^^^^^ constant.character.escape.mind
+//                              ^^^^^^ constant.character.escape.mind
+    let not_hex = "\u{}";
+//                 ^^ invalid.illegal.unknown-escape.mind
     let bad = "\q";
 //             ^^ invalid.illegal.unknown-escape.mind
 

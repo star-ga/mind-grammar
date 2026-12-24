@@ -29,7 +29,7 @@ Any editor or tool that reads TextMate grammars can use `source.mind.json` direc
 
 ## Status
 
-- Tracks the MIND 0.10.x surface language. Checked against the parser of the reference compiler `mindc` 0.10.4 and the lexical chapter of [mind-spec](https://github.com/star-ga/mind-spec).
+- Tracks the MIND 0.10.x surface language. Checked against the parser of the reference compiler `mindc` 0.10.6 and the lexical chapter of [mind-spec](https://github.com/star-ga/mind-spec).
 - Tested with assertion tests, snapshot tests and a corpus check (see [Testing](#testing)).
 - Not published to the VS Code Marketplace or Open VSX. Install it from a locally built `.vsix` (below).
 - Planned: a CI check that fails when the spec's lexical grammar (`mind-spec/spec/v1.0/grammar-lexical.ebnf`) gains a token class or keyword with no scope here. Done when the check exists and a deliberately removed keyword scope turns it red.
@@ -43,7 +43,7 @@ Any editor or tool that reads TextMate grammars can use `source.mind.json` direc
 | Declarations | `fn`, `struct`, `enum`, `type`, `trait`, `impl`, `module`, `invariant`, `const`, `let` / `let mut`, `pub`, `extern "C"` blocks with `unsafe fn` / `safe fn` |
 | Control flow | `if` / `else` (including value-if), `match` with `=>`, `for … in`, `while`, `loop`, `break`, `continue`, `return`, `region { }`, `assert`, `?` |
 | Types | `i8` `i16` `i32` `i64` `u8` `u16` `u32` `u64` `isize` `usize` `f16` `bf16` `f32` `f64` `q16` `bool`; `tensor<f32[N]>`, `Tensor<f32, [N]>`, `diff tensor<…>`, `tensor<sparse[…], …>`; `[T; N]`, `&[T]`, `&mut T`, `*const T`; `Option`, `Result`, `String`; user types |
-| Literals | decimal integers with `_` separators, `0x` / `0o` / `0b` integers, integer suffixes (`2u32`, `0xFFu8`, `0usize`), floats with exponents (`1.0e-5`, `1e5`), `true` / `false`, strings and character literals with the escapes `mindc` accepts (`\n \t \r \0 \\ \' \"`). Any other escape is marked invalid, because `mindc` rejects it. |
+| Literals | decimal integers with `_` separators, `0x` / `0o` / `0b` integers, integer suffixes (`2u32`, `0xFFu8`, `0usize`), floats with exponents (`1.0e-5`, `1e5`), `true` / `false`, strings and character literals with the escapes `mindc` accepts (`\n \t \r \0 \\ \' \"`), and `\u{...}` in strings as defined in the spec. Any other escape is marked invalid. |
 | Operators | arithmetic, comparison, logical, bitwise and shifts, compound assignment (`+=` … `>>=`), `@` matmul, elementwise `.+ .- .* ./`, ranges `..`, `as` casts, `::` paths, `->`, variadic `...` |
 | Names | `import` / `use` / `export` module paths, function declarations and calls, `print(…)` and `grad(…)`, `__mind_*` intrinsics, `Some` / `None` / `Ok` / `Err`, `ALL_CAPS` constants |
 
@@ -101,7 +101,7 @@ git clone https://github.com/star-ga/mind.git ../mind
 npm run test:corpus -- ../mind/std ../mind/examples ../mind/tests
 ```
 
-At commit `c0cceeb` of the MIND repository (version 0.10.2) this run reports `480 files, 109699 lines, 0 failing`.
+At `v0.10.6` of the MIND repository this run reports `1621 files, 200041 lines, 0 failing`, and 3 test programs that are invalid on purpose, as the compiler says.
 
 `samples/showcase.mind` is a real program. It passes `mindc test samples/showcase.mind` with `mindc` 0.10.6. It is not in `mindc fmt` canonical form, on purpose: the formatter rewrites `120_000`, `0xFF`, `7u8` and `+=`, and those are the forms the screenshot needs to show.
 
@@ -117,7 +117,7 @@ The grammar follows the MIND reference compiler, not a generic C-like template:
 
 - The keywords come from the `mindc` parser: its statement keyword table, type parser and expression parser.
 - The number rules match `mindc`: radix prefixes, `_` separators, the ten integer suffixes, and the rule that `1..10` and `48.byte()` are not floats.
-- The string and character escapes are the `mindc` escape table.
+- The string and character escapes are the `mindc` escape table, plus `\u{...}` in strings as defined in the spec. `mindc` 0.10.6 does not read `\u{...}` yet.
 - Attribute syntax is `#[name(args)]`, as in RFC 0012.
 - The tests run on real MIND sources from the standard library and the examples.
 

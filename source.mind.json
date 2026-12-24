@@ -80,7 +80,7 @@
       "patterns": [
         {
           "name": "constant.character.escape.mind",
-          "match": "\\\\[ntr0\\\\'\"]"
+          "match": "\\\\(?:[ntr0\\\\'\"]|u\\{[0-9A-Fa-f]{1,6}\\})"
         },
         {
           "name": "invalid.illegal.unknown-escape.mind",
