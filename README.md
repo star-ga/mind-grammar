@@ -29,7 +29,7 @@ Any editor or tool that reads TextMate grammars can use `source.mind.json` direc
 
 ## Status
 
-- Tracks the MIND 0.10.x surface language. Checked against the parser of the reference compiler `mindc` 0.10.6 and the lexical chapter of [mind-spec](https://github.com/star-ga/mind-spec).
+- Tracks the MIND 0.10.x surface language. Checked against the parser of the reference compiler `mindc` 0.10.8 and the lexical chapter of [mind-spec](https://github.com/star-ga/mind-spec).
 - Tested with assertion tests, snapshot tests and a corpus check (see [Testing](#testing)).
 - Not published to the VS Code Marketplace or Open VSX. Install it from a locally built `.vsix` (below).
 - Planned: a CI check that fails when the spec's lexical grammar (`mind-spec/spec/v1.0/grammar-lexical.ebnf`) gains a token class or keyword with no scope here. Done when the check exists and a deliberately removed keyword scope turns it red.
@@ -38,7 +38,7 @@ Any editor or tool that reads TextMate grammars can use `source.mind.json` direc
 
 | Area | Covered |
 |------|---------|
-| Comments | `//` line comments, `///` doc comments (`////` stays a plain comment), nested `/* */` block comments as defined in the spec. `mindc` 0.10.6 only accepts line comments, so the editor config never inserts block comments. |
+| Comments | `//` line comments, `///` doc comments (`////` stays a plain comment), nested `/* */` block comments as defined in the spec. `mindc` 0.10.8 only accepts line comments, so the editor config never inserts block comments. |
 | Attributes | `#[test]`, `#[collapse]`, `#[repr(C)]`, `#[name(args)]` in general |
 | Declarations | `fn`, `struct`, `enum`, `type`, `trait`, `impl`, `module`, `invariant`, `const`, `let` / `let mut`, `pub`, `extern "C"` blocks with `unsafe fn` / `safe fn` |
 | Control flow | `if` / `else` (including value-if), `match` with `=>`, `for … in`, `while`, `loop`, `break`, `continue`, `return`, `region { }`, `assert`, `?` |
@@ -103,7 +103,7 @@ npm run test:corpus -- ../mind/std ../mind/examples ../mind/tests
 
 At `v0.10.6` of the MIND repository this run reports `1621 files, 200041 lines, 0 failing`, and 3 test programs that are invalid on purpose, as the compiler says.
 
-`samples/showcase.mind` is a real program. It passes `mindc test samples/showcase.mind` with `mindc` 0.10.6. It is not in `mindc fmt` canonical form, on purpose: the formatter rewrites `120_000`, `0xFF`, `7u8` and `+=`, and those are the forms the screenshot needs to show.
+`samples/showcase.mind` is a real program. It passes `mindc test samples/showcase.mind` with `mindc` 0.10.8. It is not in `mindc fmt` canonical form, on purpose: the formatter rewrites `120_000`, `0xFF`, `7u8` and `+=`, and those are the forms the screenshot needs to show.
 
 Regenerate the screenshots (needs Chrome or Chromium on `PATH`, or set `CHROME_BIN`):
 
